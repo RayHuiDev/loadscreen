@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phoenix Protocol Load Screen</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="slideshow" aria-hidden="true">
+    <div class="slide" data-background="images/slide1.webp"></div>
+    <div class="slide" data-background="images/slide2.webp"></div>
+    <div class="slide" data-background="images/slide3.webp"></div>
+    <div class="slide" data-background="images/slide4.webp"></div>
+    <div class="slide" data-background="images/slide5.webp"></div>
+    <div class="slide" data-background="images/slide6.webp"></div>
+    <div class="slide" data-background="images/slide7.webp"></div>
+    <div class="slide" data-background="images/slide8.webp"></div>
+    <div class="slide" data-background="images/slide9.webp"></div>
+  </div>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main class="content">
+    <div class="logo">
+      <img src="images/logo/logo.webp" alt="Phoenix Protocol logo" width="120" height="120">
+    </div>
+    <h1 class="server-name">Phoenix Protocol</h1>
+
+    <nav class="tab-nav" aria-label="Server details">
+      <button class="tab-btn active" type="button" data-tab="rules">Server Rules</button>
+      <button class="tab-btn" type="button" data-tab="info">Server Info</button>
+      <button class="tab-btn" type="button" data-tab="updates">Server Updates</button>
+    </nav>
+
+    <section id="rules" class="tab-content active">
+      <ul id="server-rules-list" class="detail-list">
+        <li>Loading server rules...</li>
+      </ul>
+    </section>
+
+    <section id="info" class="tab-content">
+      <p id="server-description" class="server-description" hidden></p>
+      <h2 class="section-title">Server Information</h2>
+      <ul id="server-info-list" class="detail-list">
+        <li>Server information is unavailable.</li>
+      </ul>
+    </section>
+
+    <section id="updates" class="tab-content">
+      <ul id="updates-list" class="updates-list">
+        <li>Loading updates...</li>
+      </ul>
+    </section>
+
+    <section class="media-player" aria-label="Radio Phoenix player">
+      <div class="media-header">Radio Phoenix</div>
+
+      <div class="media-track">
+        <img id="albumArt" class="album-art" src="images/logo/logo.webp" alt="Current album artwork" width="68" height="68">
+        <div class="media-copy">
+          <div id="songTitle" class="media-song">Loading...</div>
+          <div id="songArtist" class="media-artist">Connecting...</div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button id="playPauseBtn" type="button" aria-label="Play Radio Phoenix">&#9654;</button>
+        <input id="volumeSlider" type="range" min="0" max="100" value="30" aria-label="Radio volume">
+      </div>
+
+      <div class="media-listeners"><span id="listenerCount">0</span> listeners</div>
+    </section>
+  </main>
+
+  <div class="progress-container" aria-live="polite">
+    <div class="progress-bar"><div class="progress-bar-fill"></div></div>
+    <div class="progress-text">Loading...</div>
+  </div>
+
+  <audio id="bgMusic" preload="none"></audio>
+</body>
+</html>
