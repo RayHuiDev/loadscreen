@@ -141,9 +141,13 @@ Charges - Misdemeanor class B]]
 }
 
 Config.discordUpdates = {
-    botTokenConvar = 'loadscreen_discord_bot_token',
-    channelIdConvar = 'loadscreen_discord_channel_id',
-    refreshSecondsConvar = 'loadscreen_discord_refresh_seconds',
+    botTokenConvar = 'ls_bot_token',
+    refreshSeconds = 60,
     fetchLimit = 10,
-    messageLimit = 3
+    messageLimit = 3,
+    feeds = {
+        { key = 'cityupdates', label = 'City Announcements', channelConvar = 'ls_city_channel' },
+        { key = 'devupdates', label = 'Development Updates', channelConvar = 'ls_dev_channel' },
+        { key = 'weazlenews', label = 'Weazel News', channelConvar = 'ls_weazel_channel' }
+    }
 }
